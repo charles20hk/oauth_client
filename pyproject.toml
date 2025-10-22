@@ -1,0 +1,66 @@
+[project]
+name = "oauth-client"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Charles Chan",email = "charles20hk@gmail.com"}
+]
+requires-python = ">=3.9"
+dependencies = [
+    "flask (>=3.1.2,<4.0.0)",
+    "authlib (>=1.6.5,<2.0.0)",
+    "python-dotenv (>=1.1.1,<2.0.0)",
+    "requests (>=2.32.5,<3.0.0)"
+]
+
+[tool.poetry]
+package-mode = false
+
+[tool.poetry.group.dev.dependencies]
+ruff = "^0.14.1"
+
+[tool.ruff]
+line-length = 79
+
+[tool.ruff.lint]
+select = [
+    # the default ruff lint rules
+    "F",
+    # additional flake8 defaults next:
+    "E",
+    "W",
+    "C90",
+    # pydocstyle, isort, bandit security:
+    "D",
+    "I",
+    "S",
+    # pep8-naming
+    "N",
+    # pytest style
+    "PT",
+    # flake8-print
+    "T20",
+    # flake8-logging-format
+    "G",
+    # flake8-pie
+    "PIE",
+    # flake8-commas (COM)
+    "COM",
+    # fastAPI style
+    "FAST",
+    # flake8-annotations
+    "ANN",
+]
+ignore = [
+    # ignore trailing comma rule
+    "COM812",
+    # allow using Any type
+    "ANN401",
+]
+
+[tool.ruff.lint.isort]
+lines-after-imports = 2
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
